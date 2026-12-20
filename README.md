@@ -6,6 +6,7 @@
 ## Contenu du dossier
 
 - `rapport_final_linkit.pdf` : rapport complet (analyse source, modélisation cible, migration ETL, validation, comparatif de performances et conclusion).
+- `data/` : bases SQLite sources fournies (`linkit_source.db` et `linkit_source_mini.db`).
 - `scripts/` : ensemble des scripts Python développés :
   - **Étape 1 (Analyse)** : `analyse.py`, `analyse2.py`, `anomalies.py`
   - **Étape 3 (Migration et validation)** : `test_connexions.py`, `etl_utils.py`, `migrate_mongo.py`, `migrate_neo4j.py`, `validate.migrate.py`
@@ -18,7 +19,7 @@
 
 ## Ordre d'exécution pour rejouer le projet
 
-Prérequis : Python 3 avec `pymongo` et `neo4j`, une instance locale MongoDB (`localhost:27017`), une base Neo4j démarrée (`bolt://localhost:7687`), et les fichiers `linkit_source.db` et `linkit_source_mini.db` placés dans le dossier `scripts/`.
+Prérequis : Python 3 avec `pymongo` et `neo4j`, une instance locale MongoDB (`localhost:27017`), une base Neo4j démarrée (`bolt://localhost:7687`), et les fichiers de `data/` (`linkit_source.db` et `linkit_source_mini.db`) copiés dans `scripts/` avant exécution.
 
 1. **Analyse de la base source**
    ```bash
