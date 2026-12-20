@@ -1,0 +1,286 @@
+{
+  "sqlite": {
+    "Q2": {
+      "brut": [
+        "MATERIALIZE fol",
+        "SCAN follows USING COVERING INDEX sqlite_autoindex_follows_1",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "MATERIALIZE lks",
+        "SCAN p",
+        "BLOOM FILTER ON l (post_id=?)",
+        "SEARCH l USING AUTOMATIC COVERING INDEX (post_id=?) LEFT-JOIN",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "SCAN u USING COVERING INDEX sqlite_autoindex_users_2",
+        "BLOOM FILTER ON f (uid=?)",
+        "SEARCH f USING AUTOMATIC COVERING INDEX (uid=?) LEFT-JOIN",
+        "BLOOM FILTER ON l (uid=?)",
+        "SEARCH l USING AUTOMATIC COVERING INDEX (uid=?) LEFT-JOIN",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "indexe": [
+        "MATERIALIZE fol",
+        "SCAN follows USING COVERING INDEX idx_follows_followee",
+        "MATERIALIZE lks",
+        "SCAN p USING COVERING INDEX idx_posts_author_date",
+        "SEARCH l USING INDEX idx_likes_post (post_id=?) LEFT-JOIN",
+        "SCAN u USING COVERING INDEX idx_users_city",
+        "BLOOM FILTER ON f (uid=?)",
+        "SEARCH f USING AUTOMATIC COVERING INDEX (uid=?) LEFT-JOIN",
+        "BLOOM FILTER ON l (uid=?)",
+        "SEARCH l USING AUTOMATIC COVERING INDEX (uid=?) LEFT-JOIN",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    "Q3": {
+      "brut": [
+        "CO-ROUTINE reach",
+        "SETUP",
+        "SCAN CONSTANT ROW",
+        "RECURSIVE STEP",
+        "SCAN r",
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH reach"
+      ],
+      "indexe": [
+        "CO-ROUTINE reach",
+        "SETUP",
+        "SCAN CONSTANT ROW",
+        "RECURSIVE STEP",
+        "SCAN r",
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH reach"
+      ]
+    },
+    "Q4": {
+      "brut": [
+        "SCAN u USING COVERING INDEX sqlite_autoindex_users_1",
+        "BLOOM FILTER ON f (followee_id=?)",
+        "SEARCH f USING AUTOMATIC COVERING INDEX (followee_id=?) LEFT-JOIN",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "indexe": [
+        "SCAN u USING COVERING INDEX sqlite_autoindex_users_1",
+        "SEARCH f USING COVERING INDEX idx_follows_followee (followee_id=?) LEFT-JOIN",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    "Q5": {
+      "brut": [
+        "SCAN p",
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=? AND followee_id=?)",
+        "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "indexe": [
+        "SEARCH f USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)",
+        "SEARCH p USING INDEX idx_posts_author_date (author_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    "Q8_propre": {
+      "brut": [
+        "SCAN c",
+        "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "indexe": [
+        "SCAN u USING COVERING INDEX sqlite_autoindex_users_1",
+        "SEARCH c USING INDEX idx_comments_user (user_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    "Q10": {
+      "brut": [
+        "CO-ROUTINE fof",
+        "SEARCH f1 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH f2 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "LIST SUBQUERY 1",
+        "SEARCH follows USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "CREATE BLOOM FILTER",
+        "USE TEMP B-TREE FOR DISTINCT",
+        "SCAN p",
+        "BLOOM FILTER ON l (post_id=?)",
+        "SEARCH l USING AUTOMATIC COVERING INDEX (post_id=?)",
+        "BLOOM FILTER ON fof (uid=?)",
+        "SEARCH fof USING AUTOMATIC COVERING INDEX (uid=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "indexe": [
+        "CO-ROUTINE fof",
+        "SEARCH f1 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "SEARCH f2 USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "LIST SUBQUERY 1",
+        "SEARCH follows USING COVERING INDEX sqlite_autoindex_follows_1 (follower_id=?)",
+        "CREATE BLOOM FILTER",
+        "USE TEMP B-TREE FOR DISTINCT",
+        "SCAN fof",
+        "SEARCH p USING COVERING INDEX idx_posts_author_date (author_id=?)",
+        "SEARCH l USING INDEX idx_likes_post (post_id=?)",
+        "USE TEMP B-TREE FOR GROUP BY",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    }
+  },
+  "neo4j": {
+    "Q1": {
+      "server_time_ms": 372,
+      "total_db_hits": 3294,
+      "operators": [
+        "ProduceResults@neo4j (dbHits=0, rows=393)",
+        "Sort@neo4j (dbHits=0, rows=393)",
+        "EagerAggregation@neo4j (dbHits=21, rows=393)",
+        "CacheProperties@neo4j (dbHits=1176, rows=399)",
+        "Filter@neo4j (dbHits=1596, rows=399)",
+        "TriadicFilter@neo4j (dbHits=0, rows=399)",
+        "Apply@neo4j (dbHits=0, rows=399)",
+        "TriadicBuild@neo4j (dbHits=0, rows=25)",
+        "Filter@neo4j (dbHits=50, rows=25)",
+        "Expand(All)@neo4j (dbHits=25, rows=25)",
+        "NodeUniqueIndexSeek@neo4j (dbHits=2, rows=1)",
+        "Expand(All)@neo4j (dbHits=424, rows=399)",
+        "Argument@neo4j (dbHits=0, rows=25)"
+      ]
+    },
+    "Q3": {
+      "server_time_ms": 144,
+      "total_db_hits": 532,
+      "operators": [
+        "ProduceResults@neo4j (dbHits=0, rows=1)",
+        "Projection@neo4j (dbHits=0, rows=1)",
+        "Apply@neo4j (dbHits=0, rows=1)",
+        "MultiNodeIndexSeek@neo4j (dbHits=4, rows=1)",
+        "Optional@neo4j (dbHits=0, rows=1)",
+        "ShortestPath@neo4j (dbHits=528, rows=1)",
+        "Argument@neo4j (dbHits=0, rows=1)"
+      ]
+    },
+    "Q3_var": {
+      "server_time_ms": 117,
+      "total_db_hits": 141,
+      "operators": [
+        "ProduceResults@neo4j (dbHits=0, rows=1)",
+        "Projection@neo4j (dbHits=0, rows=1)",
+        "Apply@neo4j (dbHits=0, rows=1)",
+        "MultiNodeIndexSeek@neo4j (dbHits=4, rows=1)",
+        "Optional@neo4j (dbHits=0, rows=1)",
+        "ShortestPath@neo4j (dbHits=137, rows=1)",
+        "Argument@neo4j (dbHits=0, rows=1)"
+      ]
+    },
+    "Q4": {
+      "server_time_ms": 184,
+      "total_db_hits": 30021,
+      "operators": [
+        "ProduceResults@neo4j (dbHits=0, rows=10)",
+        "Projection@neo4j (dbHits=20, rows=10)",
+        "Top@neo4j (dbHits=0, rows=10)",
+        "Projection@neo4j (dbHits=20000, rows=10000)",
+        "NodeByLabelScan@neo4j (dbHits=10001, rows=10000)"
+      ]
+    },
+    "Q10": {
+      "server_time_ms": 333,
+      "total_db_hits": 7411,
+      "operators": [
+        "ProduceResults@neo4j (dbHits=0, rows=10)",
+        "Projection@neo4j (dbHits=20, rows=10)",
+        "Top@neo4j (dbHits=0, rows=10)",
+        "Projection@neo4j (dbHits=130, rows=65)",
+        "Filter@neo4j (dbHits=3224, rows=65)",
+        "Expand(All)@neo4j (dbHits=1940, rows=1547)",
+        "Distinct@neo4j (dbHits=0, rows=393)",
+        "Filter@neo4j (dbHits=1596, rows=399)",
+        "TriadicFilter@neo4j (dbHits=0, rows=399)",
+        "Apply@neo4j (dbHits=0, rows=399)",
+        "TriadicBuild@neo4j (dbHits=0, rows=25)",
+        "Filter@neo4j (dbHits=50, rows=25)",
+        "Expand(All)@neo4j (dbHits=25, rows=25)",
+        "NodeUniqueIndexSeek@neo4j (dbHits=2, rows=1)",
+        "Expand(All)@neo4j (dbHits=424, rows=399)",
+        "Argument@neo4j (dbHits=0, rows=25)"
+      ]
+    }
+  },
+  "mongodb": {
+    "Q5_find": {
+      "executionTimeMillis": 56,
+      "nReturned": 95,
+      "totalKeysExamined": 120,
+      "totalDocsExamined": 95,
+      "stages": [
+        "SORT",
+        "FETCH",
+        "IXSCAN"
+      ],
+      "indexes": [
+        "author.id_1_created_at_-1"
+      ]
+    },
+    "Q6": {
+      "executionTimeMillis": 487,
+      "nReturned": 40000,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 40000,
+      "stages": [
+        "PROJECTION_SIMPLE",
+        "COLLSCAN"
+      ],
+      "indexes": []
+    },
+    "Q6_var_30j": {
+      "executionTimeMillis": 25,
+      "nReturned": 3307,
+      "totalKeysExamined": 3307,
+      "totalDocsExamined": 3307,
+      "stages": [
+        "PROJECTION_SIMPLE",
+        "FETCH",
+        "IXSCAN"
+      ],
+      "indexes": [
+        "created_at_1"
+      ]
+    },
+    "Q7": {
+      "executionTimeMillis": 383,
+      "nReturned": 13,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100107,
+      "stages": [
+        "GROUP",
+        "COLLSCAN",
+        "project",
+        "group",
+        "scan"
+      ],
+      "indexes": []
+    },
+    "Q8_propre": {
+      "executionTimeMillis": 542,
+      "nReturned": 40000,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 40000,
+      "stages": [
+        "PROJECTION_SIMPLE",
+        "COLLSCAN"
+      ],
+      "indexes": []
+    },
+    "Q9": {
+      "executionTimeMillis": 65,
+      "nReturned": 1,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 40000,
+      "stages": [
+        "GROUP",
+        "COLLSCAN",
+        "project",
+        "group",
+        "scan"
+      ],
+      "indexes": []
+    }
+  }
+}

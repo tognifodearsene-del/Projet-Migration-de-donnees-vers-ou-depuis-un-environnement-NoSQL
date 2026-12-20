@@ -1,0 +1,250 @@
+[
+  {
+    "code": "Q1",
+    "nom": "Amis d'amis (distance 2, hors U et suivis)",
+    "sqlite_brut_med_ms": 0.922,
+    "sqlite_brut_moy_ms": 0.908,
+    "sqlite_idx_med_ms": 0.921,
+    "sqlite_idx_moy_ms": 0.944,
+    "neo4j_med_ms": 49.489,
+    "neo4j_moy_ms": 52.641,
+    "gain_vs_brut": 0.02,
+    "gain_vs_idx": 0.02,
+    "equivalent": true,
+    "nb_lignes": 393,
+    "top3": [
+      [
+        666,
+        "dev_dgubdwdn207",
+        "Bangkok",
+        2
+      ],
+      [
+        2477,
+        "dev_qpagybio958",
+        "Madrid",
+        2
+      ],
+      [
+        7259,
+        "dev_qmhtmdvi738",
+        "Abidjan",
+        2
+      ]
+    ]
+  },
+  {
+    "code": "Q1_var",
+    "nom": "Var Q1 : Amis d'amis dans la même ville (Paris)",
+    "sqlite_brut_med_ms": 0.173,
+    "sqlite_brut_moy_ms": 0.191,
+    "sqlite_idx_med_ms": 0.213,
+    "sqlite_idx_moy_ms": 0.247,
+    "neo4j_med_ms": 26.348,
+    "neo4j_moy_ms": 31.692,
+    "gain_vs_brut": 0.01,
+    "gain_vs_idx": 0.01,
+    "equivalent": true,
+    "nb_lignes": 7,
+    "top3": [
+      [
+        4061,
+        "dev_hqpbqlvk573",
+        "Paris",
+        1
+      ],
+      [
+        4338,
+        "dev_ewkrmgtq832",
+        "Paris",
+        1
+      ],
+      [
+        5135,
+        "dev_jsnjogkj463",
+        "Paris",
+        1
+      ]
+    ]
+  },
+  {
+    "code": "Q2",
+    "nom": "Top 10 influence (abonnés + likes reçus)",
+    "sqlite_brut_med_ms": 170.155,
+    "sqlite_brut_moy_ms": 172.011,
+    "sqlite_idx_med_ms": 364.57,
+    "sqlite_idx_moy_ms": 363.429,
+    "neo4j_med_ms": 233.471,
+    "neo4j_moy_ms": 243.124,
+    "gain_vs_brut": 0.73,
+    "gain_vs_idx": 1.56,
+    "equivalent": true,
+    "nb_lignes": 10,
+    "top3": [
+      [
+        798,
+        "dev_yqjmitae061",
+        21,
+        45,
+        66
+      ],
+      [
+        882,
+        "dev_yelfwtaj008",
+        27,
+        29,
+        56
+      ],
+      [
+        4089,
+        "dev_lijkygqt006",
+        28,
+        28,
+        56
+      ]
+    ]
+  },
+  {
+    "code": "Q2_var",
+    "nom": "Var Q2 : Top 10 influence pondérée (3*ab + 2*likes + posts)",
+    "sqlite_brut_med_ms": 467.083,
+    "sqlite_brut_moy_ms": 554.59,
+    "sqlite_idx_med_ms": 47.191,
+    "sqlite_idx_moy_ms": 50.189,
+    "neo4j_med_ms": 123.889,
+    "neo4j_moy_ms": 123.47,
+    "gain_vs_brut": 3.77,
+    "gain_vs_idx": 0.38,
+    "equivalent": true,
+    "nb_lignes": 10,
+    "top3": [
+      [
+        798,
+        "dev_yqjmitae061",
+        21,
+        45,
+        13,
+        166
+      ],
+      [
+        4089,
+        "dev_lijkygqt006",
+        28,
+        28,
+        9,
+        149
+      ],
+      [
+        882,
+        "dev_yelfwtaj008",
+        27,
+        29,
+        8,
+        147
+      ]
+    ]
+  },
+  {
+    "code": "Q3",
+    "nom": "Plus court chemin FOLLOWS (1 -> 751, prof. max 6)",
+    "sqlite_brut_med_ms": 156.993,
+    "sqlite_brut_moy_ms": 155.061,
+    "sqlite_idx_med_ms": 160.928,
+    "sqlite_idx_moy_ms": 159.463,
+    "neo4j_med_ms": 14.737,
+    "neo4j_moy_ms": 15.219,
+    "gain_vs_brut": 10.65,
+    "gain_vs_idx": 10.92,
+    "equivalent": true,
+    "nb_lignes": 1,
+    "top3": [
+      [
+        5
+      ]
+    ]
+  },
+  {
+    "code": "Q3_var",
+    "nom": "Var Q3 : Chemin mixte FOLLOWS|LIKED|WROTE (1 <-> 751, max 4)",
+    "sqlite_brut_med_ms": 1821.643,
+    "sqlite_brut_moy_ms": 1805.65,
+    "sqlite_idx_med_ms": 1129.59,
+    "sqlite_idx_moy_ms": 1117.215,
+    "neo4j_med_ms": 14.416,
+    "neo4j_moy_ms": 16.596,
+    "gain_vs_brut": 126.36,
+    "gain_vs_idx": 78.36,
+    "equivalent": true,
+    "nb_lignes": 1,
+    "top3": [
+      [
+        3
+      ]
+    ]
+  },
+  {
+    "code": "Q4",
+    "nom": "Top 10 comptes par nombre d'abonnés",
+    "sqlite_brut_med_ms": 140.35,
+    "sqlite_brut_moy_ms": 139.417,
+    "sqlite_idx_med_ms": 21.353,
+    "sqlite_idx_moy_ms": 21.655,
+    "neo4j_med_ms": 46.793,
+    "neo4j_moy_ms": 51.709,
+    "gain_vs_brut": 3.0,
+    "gain_vs_idx": 0.46,
+    "equivalent": true,
+    "nb_lignes": 10,
+    "top3": [
+      [
+        375,
+        "dev_kpdqebgl622",
+        32
+      ],
+      [
+        2205,
+        "dev_kvfzpfua860",
+        31
+      ],
+      [
+        8307,
+        "dev_fqemevpz107",
+        30
+      ]
+    ]
+  },
+  {
+    "code": "Q10",
+    "nom": "Top 10 posts populaires (likes >= 6) des amis d'amis de U=1",
+    "sqlite_brut_med_ms": 91.756,
+    "sqlite_brut_moy_ms": 90.427,
+    "sqlite_idx_med_ms": 18.912,
+    "sqlite_idx_moy_ms": 18.921,
+    "neo4j_med_ms": 17.183,
+    "neo4j_moy_ms": 21.189,
+    "gain_vs_brut": 5.34,
+    "gain_vs_idx": 1.1,
+    "equivalent": true,
+    "nb_lignes": 10,
+    "top3": [
+      [
+        34444,
+        7700,
+        "dev_iyiokbhl382",
+        10
+      ],
+      [
+        3813,
+        6987,
+        "dev_pqriztgw580",
+        9
+      ],
+      [
+        19025,
+        3836,
+        "dev_dkqklynl023",
+        9
+      ]
+    ]
+  }
+]

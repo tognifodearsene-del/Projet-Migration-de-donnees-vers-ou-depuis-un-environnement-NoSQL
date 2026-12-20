@@ -1,0 +1,76 @@
+2026-12-04 21:44:57,991 | INFO | Test du logger OK
+2026-12-19 19:21:18,497 | INFO | === Début migration MongoDB (linkit_source_mini.db -> linkit_mini) ===
+2026-12-19 19:21:18,772 | INFO | [MongoDB] users migrés : 1000
+2026-12-19 19:21:18,961 | INFO | [MongoDB] messages migrés : 6000 (dont 2540 anomalies de date)
+2026-12-19 19:21:18,986 | INFO | === Migration MongoDB terminée en 0.50s (7000 docs) ===
+2026-12-19 19:28:24,293 | INFO | === Début migration MongoDB (linkit_source_mini.db -> linkit_mini) ===
+2026-12-19 19:28:24,510 | INFO | [MongoDB] users migrés : 1000
+2026-12-19 19:28:24,931 | INFO | [MongoDB] posts migrés : 4000 (avec 9000 commentaires imbriqués)
+2026-12-19 19:28:24,943 | WARNING | [MongoDB] bilan anomalies posts/comments : {'posts_title_null': 292, 'posts_title_empty': 73, 'posts_content_empty': 0, 'posts_date_before_author': 973, 'comments_content_null': 193, 'comments_content_empty': 158, 'comments_date_anomaly': 5387}
+2026-12-19 19:28:25,179 | INFO | [MongoDB] likes migrés : 9903 (dont 4970 anomalies de date)
+2026-12-19 19:28:25,449 | INFO | [MongoDB] messages migrés : 6000 (dont 2540 anomalies de date)
+2026-12-19 19:28:25,463 | INFO | === Migration MongoDB terminée en 1.16s (20903 docs + 9000 commentaires imbriqués) ===
+2026-12-19 19:33:17,194 | INFO | === Début migration MongoDB (linkit_source.db -> linkit) ===
+2026-12-19 19:33:17,619 | INFO | [MongoDB] users migrés : 10000
+2026-12-19 19:33:20,350 | INFO | [MongoDB] posts migrés : 40000 (avec 90000 commentaires imbriqués)
+2026-12-19 19:33:20,350 | WARNING | [MongoDB] bilan anomalies posts/comments : {'posts_title_null': 2847, 'posts_title_empty': 700, 'posts_content_empty': 0, 'posts_date_before_author': 10047, 'comments_content_null': 1823, 'comments_content_empty': 1803, 'comments_date_anomaly': 52489}
+2026-12-19 19:33:22,617 | INFO | [MongoDB] likes migrés : 100107 (dont 49948 anomalies de date)
+2026-12-19 19:33:24,253 | INFO | [MongoDB] messages migrés : 60000 (dont 25187 anomalies de date)
+2026-12-19 19:33:24,285 | INFO | === Migration MongoDB terminée en 7.08s (210107 docs + 90000 commentaires imbriqués) ===
+2026-12-19 19:40:14,444 | INFO | === Début migration Neo4j (linkit_source_mini.db -> Neo4j) ===
+2026-12-19 19:40:24,161 | INFO | [Neo4j] Contraintes UNIQUE et index Cypher prêts
+2026-12-19 19:40:25,868 | INFO | [Neo4j] Nœuds (:User) créés : 1000
+2026-12-19 19:40:30,478 | INFO | [Neo4j] Nœuds (:Post) et relations [:WROTE] créés : 4000
+2026-12-19 19:40:35,880 | INFO | [Neo4j] Relations [:FOLLOWS] créées : 15157 (dont 6544 anomalies de date)
+2026-12-19 19:40:37,552 | INFO | [Neo4j] Relations [:LIKED] créées : 9903 (dont 4970 anomalies de date)
+2026-12-19 19:40:37,645 | INFO | === Migration Neo4j terminée en 23.18s (5000 nœuds, 29060 relations) ===
+2026-12-19 19:45:30,862 | INFO | === Début migration Neo4j (linkit_source.db -> Neo4j) ===
+2026-12-19 19:45:33,643 | INFO | [Neo4j] Graphe nettoyé (5000 anciens nœuds supprimés)
+2026-12-19 19:45:33,836 | INFO | [Neo4j] Contraintes UNIQUE et index Cypher prêts
+2026-12-19 19:45:34,425 | INFO | [Neo4j] Nœuds (:User) créés : 10000
+2026-12-19 19:45:38,765 | INFO | [Neo4j] Nœuds (:Post) et relations [:WROTE] créés : 40000
+2026-12-19 19:45:50,099 | INFO | [Neo4j] Relations [:FOLLOWS] créées : 149449 (dont 62385 anomalies de date)
+2026-12-19 19:45:58,823 | INFO | [Neo4j] Relations [:LIKED] créées : 100107 (dont 49948 anomalies de date)
+2026-12-19 19:45:58,867 | INFO | === Migration Neo4j terminée en 27.97s (50000 nœuds, 289556 relations) ===
+2026-12-19 19:50:51,822 | INFO | ============================================================
+2026-12-19 19:50:51,822 | INFO | === VALIDATION DE LA MIGRATION (SQLite vs MongoDB vs Neo4j) ===
+2026-12-19 19:50:51,822 | INFO | ============================================================
+2026-12-19 19:50:54,236 | INFO | [PASS] (Complétude) Users -> SQLite=10000 | Mongo=10000 | Neo4j=10000
+2026-12-19 19:50:54,611 | INFO | [PASS] (Complétude) Posts & [:WROTE] -> SQLite=40000 | Mongo=40000 | Neo4j Post=40000 | WROTE=40000
+2026-12-19 19:50:54,861 | INFO | [PASS] (Complétude) Commentaires imbriqués -> SQLite=90000 | Mongo sum=90000 | Mongo unwind=90000
+2026-12-19 19:50:55,052 | INFO | [PASS] (Complétude) Associations post_tags -> SQLite=99737 | Mongo=99737
+2026-12-19 19:50:55,660 | INFO | [PASS] (Complétude) Likes (5 sources croisées) -> SQL=100107 | Mgo coll=100107 | Mgo sum=100107 | Neo rel=100107 | Neo sum=100107
+2026-12-19 19:50:55,788 | INFO | [PASS] (Complétude) Follows -> SQLite=149449 | Neo4j=149449
+2026-12-19 19:50:55,893 | INFO | [PASS] (Complétude) Messages -> SQLite=60000 | Mongo=60000
+2026-12-19 19:50:55,895 | INFO | [PASS] (Intégrité) Index MongoDB actifs -> Nb index par collection : {'users': 4, 'posts': 5, 'likes': 3, 'messages': 3}
+2026-12-19 19:50:56,239 | INFO | [PASS] (Intégrité) Contraintes & index Neo4j actifs -> Contraintes=['post_id_unique', 'user_id_unique'] | Index ciblés présents=True
+2026-12-19 19:50:56,648 | INFO | [PASS] (Intégrité) 0 auto-abonnement Neo4j -> Trouvés=0
+2026-12-19 19:50:57,024 | INFO | [PASS] (Intégrité) 0 Post orphelin sans [:WROTE] -> Trouvés=0
+2026-12-19 19:50:57,069 | INFO | [PASS] (Cohérence) Posts sans titre (NULL ou vide) -> SQLite=3547 | Mongo(title=null)=3547
+2026-12-19 19:50:57,302 | INFO | [PASS] (Cohérence) Commentaires vides/NULL -> SQLite=3626 | Mongo(is_empty=true)=3626
+2026-12-19 19:50:58,104 | INFO | [PASS] (Cohérence) Anomalies date sur likes (3 bases) -> SQLite=49948 | Mongo=49948 | Neo4j=49948
+2026-12-19 19:50:58,440 | INFO | [PASS] (Cohérence) Anomalies date sur follows -> SQLite=62385 | Neo4j=62385
+2026-12-19 19:50:58,919 | INFO | [PASS] (Cohérence) Top 5 posts les plus likés (3 bases) -> Top5=[(28720, 11), (2808, 10), (16213, 10), (26039, 10), (26648, 10)]
+2026-12-19 19:50:59,352 | INFO | [PASS] (Cohérence) Top 5 comptes les plus suivis (SQLite vs Neo4j) -> Top5=[(375, 32), (2205, 31), (8307, 30), (9104, 30), (1149, 29)]
+2026-12-19 19:50:59,815 | INFO | [PASS] (Cohérence) Sondage aléatoire 20 utilisateurs (3 bases) -> Écarts détectés=0/20
+2026-12-19 19:51:00,729 | INFO | [PASS] (Cohérence) Sondage aléatoire 20 posts (3 bases) -> Écarts détectés=0/20
+2026-12-19 19:51:00,731 | INFO | [PASS] (Traçabilité) Journaux migrations_log renseignés -> SQLite SUCCESS=2 | MongoDB SUCCESS=2
+2026-12-19 19:51:00,731 | INFO | ============================================================
+2026-12-19 19:51:00,731 | INFO | === BILAN VALIDATION : 20/20 contrôles PASS ===
+2026-12-19 19:51:00,731 | INFO | ============================================================
+2026-12-19 21:20:20,028 | INFO | === Début migration Neo4j (linkit_source_mini.db -> Neo4j) ===
+2026-12-19 21:20:33,532 | INFO | [Neo4j] Graphe nettoyé (50000 anciens nœuds supprimés)
+2026-12-19 21:20:33,582 | INFO | [Neo4j] Contraintes UNIQUE et index Cypher prêts
+2026-12-19 21:20:33,875 | INFO | [Neo4j] Nœuds (:User) créés : 1000
+2026-12-19 21:20:36,593 | INFO | [Neo4j] Nœuds (:Post) et relations [:WROTE] créés : 4000
+2026-12-19 21:20:40,577 | INFO | [Neo4j] Relations [:FOLLOWS] créées : 15157 (dont 6544 anomalies de date)
+2026-12-19 21:20:42,934 | INFO | [Neo4j] Relations [:LIKED] créées : 9903 (dont 4970 anomalies de date)
+2026-12-19 21:20:43,137 | INFO | === Migration Neo4j terminée en 23.05s (5000 nœuds, 29060 relations) ===
+2026-12-19 21:21:26,183 | INFO | === Début migration Neo4j (linkit_source.db -> Neo4j) ===
+2026-12-19 21:21:28,797 | INFO | [Neo4j] Graphe nettoyé (5000 anciens nœuds supprimés)
+2026-12-19 21:21:28,824 | INFO | [Neo4j] Contraintes UNIQUE et index Cypher prêts
+2026-12-19 21:21:29,572 | INFO | [Neo4j] Nœuds (:User) créés : 10000
+2026-12-19 21:21:35,459 | INFO | [Neo4j] Nœuds (:Post) et relations [:WROTE] créés : 40000
+2026-12-19 21:21:58,536 | INFO | [Neo4j] Relations [:FOLLOWS] créées : 149449 (dont 62385 anomalies de date)
+2026-12-19 21:22:14,007 | INFO | [Neo4j] Relations [:LIKED] créées : 100107 (dont 49948 anomalies de date)
+2026-12-19 21:22:14,071 | INFO | === Migration Neo4j terminée en 47.83s (50000 nœuds, 289556 relations) ===

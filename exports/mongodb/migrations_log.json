@@ -1,0 +1,5 @@
+[
+{"_id": {"$oid": "6b26cdf4dc458b87b29d3d7a"}, "script": "migrate_mongo.py", "source": "linkit_source.db", "run_at": {"$date": "2026-12-19T19:33:24.277Z"}, "status": "SUCCESS", "count": 210107, "duration_sec": 7.08, "anomalies": {"posts_title_null": 2847, "posts_title_empty": 700, "posts_content_empty": 0, "posts_date_before_author": 10047, "comments_content_null": 1823, "comments_content_empty": 1803, "comments_date_anomaly": 52489, "likes_date_anomaly": 49948, "messages_date_anomaly": 25187}, "error": null},
+{"_id": {"$oid": "6b26d0e6533822714afa2264"}, "script": "migrate_neo4j.py", "source": "linkit_source.db", "run_at": {"$date": "2026-12-19T19:45:58.840Z"}, "status": "SUCCESS", "count": 339556, "duration_sec": 27.97, "anomalies": {"follows_date_anomaly": 62385, "likes_date_anomaly": 49948}, "error": null},
+{"_id": {"$oid": "6b26e776b62c738109684672"}, "script": "migrate_neo4j.py", "source": "linkit_source.db", "run_at": {"$date": "2026-12-19T21:22:14.036Z"}, "status": "SUCCESS", "count": 339556, "duration_sec": 47.83, "anomalies": {"follows_date_anomaly": 62385, "likes_date_anomaly": 49948}, "error": null}
+]

@@ -1,0 +1,358 @@
+[
+  {
+    "code": "Q5_poly",
+    "nom": "Fil d'actu suivis U=1 (Neo4j -> MongoDB)",
+    "sqlite_brut_med_ms": 16.945,
+    "sqlite_brut_moy_ms": 17.062,
+    "sqlite_idx_med_ms": 0.173,
+    "sqlite_idx_moy_ms": 0.183,
+    "nosql_med_ms": 14.081,
+    "nosql_moy_ms": 13.999,
+    "gain_vs_brut": 1.2,
+    "gain_vs_idx": 0.01,
+    "equivalent": true,
+    "detail": [
+      [
+        28865,
+        "La puissance de Pandas",
+        "2026-10-13 06:44:48",
+        4882,
+        "dev_qroqovrq417",
+        "Jade Leroy"
+      ],
+      [
+        26181,
+        "Kotlin : le successeur de Java ?",
+        "2026-10-12 02:44:48",
+        4851,
+        "dev_jqlreybx151",
+        "Yanis Davis"
+      ],
+      [
+        4645,
+        "La gestion des transactions",
+        "2026-10-07 18:58:48",
+        1043,
+        "dev_xybhlyxz584",
+        "Jaspreet Rousseau"
+      ],
+      [
+        35826,
+        "L'optimisation du garbage collector",
+        "2026-10-02 19:18:48",
+        3743,
+        "dev_lvwcmmdt057",
+        "Taro Garcia"
+      ],
+      [
+        11008,
+        "L'éveil du Cloud Native",
+        "2026-10-01 12:14:48",
+        4020,
+        "dev_xcnfzaei336",
+        "Alistair Thompson"
+      ]
+    ]
+  },
+  {
+    "code": "Q5_mgo_only",
+    "nom": "Fil d'actu suivis U=1 (MongoDB seul, IDs en cache)",
+    "sqlite_brut_med_ms": 17.272,
+    "sqlite_brut_moy_ms": 17.751,
+    "sqlite_idx_med_ms": 0.346,
+    "sqlite_idx_moy_ms": 0.343,
+    "nosql_med_ms": 1.624,
+    "nosql_moy_ms": 1.692,
+    "gain_vs_brut": 10.64,
+    "gain_vs_idx": 0.21,
+    "equivalent": true,
+    "detail": [
+      [
+        28865,
+        "La puissance de Pandas",
+        "2026-10-13 06:44:48",
+        4882,
+        "dev_qroqovrq417",
+        "Jade Leroy"
+      ],
+      [
+        26181,
+        "Kotlin : le successeur de Java ?",
+        "2026-10-12 02:44:48",
+        4851,
+        "dev_jqlreybx151",
+        "Yanis Davis"
+      ],
+      [
+        4645,
+        "La gestion des transactions",
+        "2026-10-07 18:58:48",
+        1043,
+        "dev_xybhlyxz584",
+        "Jaspreet Rousseau"
+      ],
+      [
+        35826,
+        "L'optimisation du garbage collector",
+        "2026-10-02 19:18:48",
+        3743,
+        "dev_lvwcmmdt057",
+        "Taro Garcia"
+      ],
+      [
+        11008,
+        "L'éveil du Cloud Native",
+        "2026-10-01 12:14:48",
+        4020,
+        "dev_xcnfzaei336",
+        "Alistair Thompson"
+      ]
+    ]
+  },
+  {
+    "code": "Q6",
+    "nom": "Nombre de posts par tag (41 tags)",
+    "sqlite_brut_med_ms": 44.198,
+    "sqlite_brut_moy_ms": 50.577,
+    "sqlite_idx_med_ms": 6.415,
+    "sqlite_idx_moy_ms": 6.832,
+    "nosql_med_ms": 181.3,
+    "nosql_moy_ms": 186.449,
+    "gain_vs_brut": 0.24,
+    "gain_vs_idx": 0.04,
+    "equivalent": true,
+    "detail": [
+      [
+        "pandas",
+        2546
+      ],
+      [
+        "devops",
+        2516
+      ],
+      [
+        "spark",
+        2515
+      ],
+      [
+        "prisma",
+        2506
+      ],
+      [
+        "cloud",
+        2501
+      ]
+    ]
+  },
+  {
+    "code": "Q6_var_30j",
+    "nom": "Var Q6 : Top 10 tags (30 derniers jours)",
+    "sqlite_brut_med_ms": 18.488,
+    "sqlite_brut_moy_ms": 18.431,
+    "sqlite_idx_med_ms": 3.449,
+    "sqlite_idx_moy_ms": 3.529,
+    "nosql_med_ms": 8.314,
+    "nosql_moy_ms": 11.212,
+    "gain_vs_brut": 2.22,
+    "gain_vs_idx": 0.41,
+    "equivalent": true,
+    "detail": [
+      [
+        "cpp",
+        229
+      ],
+      [
+        "vue",
+        224
+      ],
+      [
+        "django",
+        223
+      ],
+      [
+        "python",
+        223
+      ],
+      [
+        "spring",
+        222
+      ]
+    ]
+  },
+  {
+    "code": "Q7",
+    "nom": "Nombre de likes regroupés par mois",
+    "sqlite_brut_med_ms": 41.681,
+    "sqlite_brut_moy_ms": 41.277,
+    "sqlite_idx_med_ms": 29.783,
+    "sqlite_idx_moy_ms": 29.616,
+    "nosql_med_ms": 165.68,
+    "nosql_moy_ms": 165.884,
+    "gain_vs_brut": 0.25,
+    "gain_vs_idx": 0.18,
+    "equivalent": true,
+    "detail": [
+      [
+        "2025-10",
+        3260
+      ],
+      [
+        "2025-11",
+        8101
+      ],
+      [
+        "2025-12",
+        8518
+      ],
+      [
+        "2026-01",
+        8380
+      ],
+      [
+        "2026-02",
+        7691
+      ]
+    ]
+  },
+  {
+    "code": "Q7_var_ville",
+    "nom": "Var Q7 : Top 10 villes par nb de posts",
+    "sqlite_brut_med_ms": 25.582,
+    "sqlite_brut_moy_ms": 26.571,
+    "sqlite_idx_med_ms": 3.454,
+    "sqlite_idx_moy_ms": 3.609,
+    "nosql_med_ms": 56.875,
+    "nosql_moy_ms": 54.841,
+    "gain_vs_brut": 0.45,
+    "gain_vs_idx": 0.06,
+    "equivalent": true,
+    "detail": [
+      [
+        "Séoul",
+        1399
+      ],
+      [
+        "Berlin",
+        1315
+      ],
+      [
+        "New York",
+        1296
+      ],
+      [
+        "Alger",
+        1294
+      ],
+      [
+        "Bordeaux",
+        1292
+      ]
+    ]
+  },
+  {
+    "code": "Q8_brut",
+    "nom": "Top 10 commentateurs (tous commentaires)",
+    "sqlite_brut_med_ms": 62.868,
+    "sqlite_brut_moy_ms": 63.906,
+    "sqlite_idx_med_ms": 9.329,
+    "sqlite_idx_moy_ms": 9.541,
+    "nosql_med_ms": 363.76,
+    "nosql_moy_ms": 377.351,
+    "gain_vs_brut": 0.17,
+    "gain_vs_idx": 0.03,
+    "equivalent": true,
+    "detail": [
+      [
+        6422,
+        "dev_xqkcalfu294",
+        25
+      ],
+      [
+        7614,
+        "dev_xwaxgvri752",
+        23
+      ],
+      [
+        450,
+        "dev_sffqypig202",
+        20
+      ],
+      [
+        2597,
+        "dev_pnggratg935",
+        20
+      ],
+      [
+        6162,
+        "dev_ruyudamg593",
+        20
+      ]
+    ]
+  },
+  {
+    "code": "Q8_propre",
+    "nom": "Top 10 commentateurs (hors vides/NULL)",
+    "sqlite_brut_med_ms": 70.551,
+    "sqlite_brut_moy_ms": 70.572,
+    "sqlite_idx_med_ms": 365.255,
+    "sqlite_idx_moy_ms": 376.604,
+    "nosql_med_ms": 420.416,
+    "nosql_moy_ms": 427.655,
+    "gain_vs_brut": 0.17,
+    "gain_vs_idx": 0.87,
+    "equivalent": true,
+    "detail": [
+      [
+        6422,
+        "dev_xqkcalfu294",
+        25
+      ],
+      [
+        7614,
+        "dev_xwaxgvri752",
+        23
+      ],
+      [
+        450,
+        "dev_sffqypig202",
+        20
+      ],
+      [
+        6162,
+        "dev_ruyudamg593",
+        20
+      ],
+      [
+        166,
+        "dev_wezugavc131",
+        19
+      ]
+    ]
+  },
+  {
+    "code": "Q9",
+    "nom": "Anomalies de contenu structurées",
+    "sqlite_brut_med_ms": 36.145,
+    "sqlite_brut_moy_ms": 35.163,
+    "sqlite_idx_med_ms": 34.108,
+    "sqlite_idx_moy_ms": 34.398,
+    "nosql_med_ms": 374.979,
+    "nosql_moy_ms": 379.364,
+    "gain_vs_brut": 0.1,
+    "gain_vs_idx": 0.09,
+    "equivalent": true,
+    "detail": {
+      "posts": {
+        "title_null": 2847,
+        "title_empty": 700,
+        "title_total_missing": 3547,
+        "content_empty": 0
+      },
+      "comments": {
+        "content_null": 1823,
+        "content_empty": 1803,
+        "total_empty": 3626
+      }
+    }
+  }
+]
