@@ -2,7 +2,6 @@
 
 **Auteur** : Arsène Tognifode  
 **Formation** : BUT 3 Science des Données — Semestre 5 (Université de Lille)  
-**Enseignant encadrant** : Alexandre Louvet
 
 ## Contenu du dossier
 
